@@ -12,6 +12,23 @@ if (location.hostname === 'fieldhospitalx.org' || location.hostname === 'www.fie
   gtag('config', 'G-JLZW14K1L8');
 }
 </script>
+<link rel="canonical" href="https://fieldhospitalx.org/">
+<meta property="og:title" content="Field Hospital X">
+<meta property="og:description" content="Field Hospital X, a participatory artwork by Aya Ben Ron.">
+<meta property="og:url" content="https://fieldhospitalx.org/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fieldhospitalx.org/img/330007.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Field Hospital X",
+  "url": "https://fieldhospitalx.org/",
+  "logo": "https://fieldhospitalx.org/img/logo.png",
+  "sameAs": ["https://www.facebook.com/fieldhospitalx", "https://www.instagram.com/fieldhospitalx/"]
+}
+</script>
 <style>
 @font-face{font-family:DINWeb;src:url(fonts/DINWeb.woff) format("woff")}
 @font-face{font-family:DINAr;src:url(fonts/Almarai-Light.woff2) format("woff2");size-adjust:96%}
@@ -217,7 +234,7 @@ const repaint=s=>$$(`.ph[data-s="${s}"] img`).forEach(i=>dress(i,s)),dress=(i,s)
 document.body.insertAdjacentHTML('beforeend','<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true">'+Array.from({length:10},(_,i)=>(i+1)/10).map((t,i)=>{const k=.12,o=[0,1,2].map(c=>[.3,.59,.11].map((l,j)=>((1-k)*l*[1.03,1.01,.97][c]+(j==c?k:0)).toFixed(3)).join(' ')+' 0 .015 ').join('');return `<filter id="f${i+1}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" values="${o}0 0 0 1 0" result="g"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6.75 21.75 -15 0 -.35" result="m"/><feGaussianBlur in="m" stdDeviation="1.5" result="n"/><feComponentTransfer in="n" result="k"><feFuncA type="linear" slope="${t}"/></feComponentTransfer><feComposite in="g" in2="k" operator="in" result="w"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="w"/></feMerge></filter>`}).join('')+Array.from({length:21},(_,i)=>i-10).map(n=>`<filter id="w${n}" color-interpolation-filters="sRGB"><feColorMatrix values="${1+n*.018} 0 0 0 0 0 1 0 0 0 0 0 ${1-n*.018} 0 0 0 0 0 1 0"/></filter>`).join('')+Array.from({length:20},(_,i)=>(i+1)/20).map((t,i)=>{const L=[.3,.59,.11].map(v=>v*(1+.2*t)).join(' ')+' 0 0 ';return `<filter id="h${i+1}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" values="${1-.05*t} 0 0 0 0 0 1 0 0 0 0 0 ${1+.2*t} 0 0 0 0 0 1 0" result="a"/><feColorMatrix in="a" values="${L+L+L}0 0 0 1 0" result="g"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 3.4 2.6 0 -1.15" result="m"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 1 -3 0 -.7" result="n"/><feComposite in="m" in2="n" operator="in" result="k"/><feGaussianBlur in="k" stdDeviation="1.2" result="k1"/><feComponentTransfer in="k1" result="k2"><feFuncA type="linear" slope="${t}"/></feComponentTransfer><feComposite in="g" in2="k2" operator="in" result="w"/><feMerge><feMergeNode in="a"/><feMergeNode in="w"/></feMerge></filter>`}).join('')+'</svg>');
 /* three languages: en from data.js, he and ar from lang.js */
 let LA='en',C=D;const tr=s=>L10[LA]?.u[s]||s;
-function lang(l){LA=L10[l]?l:'en';const x=L10[LA];C=x?{...D,info:x.info,prep:x.prep,facts:x.facts,kitintro:x.kitintro,areas:D.areas.map((a,i)=>[x.areas[i][0],a[1],x.areas[i][1]]),kits:D.kits.map(k=>{const [name,by,tm,ill,film]=x.kits[k.id];return {...k,name,by,tm,ill,film}}),hist:D.hist.map(h=>[h[0],...x.hist[h[0]],h[5]]),notes:D.notes.map(n=>[n[0],x.notes?.[n[0]]||'',n[2]])}:D;try{localStorage.setItem('fhx-lang',LA)}catch{}}
+function lang(l){LA=L10[l]?l:'en';const x=L10[LA];C=x?{...D,info:x.info,prep:x.prep,facts:x.facts,kitintro:x.kitintro,areas:D.areas.map((a,i)=>[x.areas[i][0],a[1],x.areas[i][1]]),kits:D.kits.map(k=>{const [name,by,tm,ill,film]=x.kits[k.id];return {...k,name,by,tm,ill,film}}),hist:D.hist.map(h=>[h[0],...x.hist[h[0]],h[5]]),notes:D.notes.map(n=>[n[0],x.notes?.[n[0]]||'',n[2]])}:D;document.documentElement.lang=LA;try{localStorage.setItem('fhx-lang',LA)}catch{}}
 try{lang(localStorage.getItem('fhx-lang'))}catch{}
 /* contact: a small window */
 const CT={he:['צור קשר','דואל','כתובת'],en:['Contact us','Email','Address'],ar:['تواصل معنا','البريد الإلكتروني','العنوان']},ct=i=>CT[LA][i];
