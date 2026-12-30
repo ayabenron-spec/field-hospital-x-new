@@ -7,6 +7,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   site:
     runs-on: ubuntu-latest
@@ -17,8 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       # This copy at github.io is only for checking: it is kept out of search engines here, not in the files.
       - run: |
-          if [ -f site/index.html ]; then cp -r site out
-          else mkdir out; for z in site-*.zip; do unzip -q "$z" -d out; done; fi
+          cp -r site out
           grep -q 'name="robots"' out/index.html || sed -i '0,/<meta charset="utf-8">/s//<meta charset="utf-8"><meta name="robots" content="noindex">/' out/index.html
           test -f out/index.html
       - uses: actions/upload-pages-artifact@v3
