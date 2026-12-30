@@ -1,0 +1,25 @@
+name: Convert once
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/convert.yml']
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          mkdir site
+          for z in site-*.zip; do unzip -q "$z" -d site; done
+          sed -i 's/<meta name="robots" content="noindex">//' site/index.html
+          echo 'RGlyZWN0b3J5SW5kZXggaW5kZXguaHRtbApBZGRUeXBlIGZvbnQvd29mZjIgLndvZmYyCkFkZFR5cGUgZm9udC93b2ZmIC53b2ZmCkFkZFR5cGUgaW1hZ2Uvc3ZnK3htbCAuc3ZnCjxGaWxlc01hdGNoICJcLihodG1sfGpzKSQiPgo8SWZNb2R1bGUgbW9kX2hlYWRlcnMuYz4KSGVhZGVyIHNldCBDYWNoZS1Db250cm9sICJuby1jYWNoZSIKPC9JZk1vZHVsZT4KPC9GaWxlc01hdGNoPgpSZXdyaXRlRW5naW5lIE9uClJld3JpdGVSdWxlICJeYm9va2luZy8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl5ib29rLXlvdXItdmlzaXQvPyQiIC8gW1I9MzAyLExdClJld3JpdGVSdWxlICJeZmh4LXVuaXZlcnNpdHktb2YtaGFpZmEvPyQiIC8gW1I9MzAyLExdClJld3JpdGVSdWxlICJeZmVlZGJhY2svPyQiIC8gW1I9MzAyLExdClJld3JpdGVSdWxlICJeYWJvdXQvPyQiIC8gW1I9MzAyLExdClJld3JpdGVSdWxlICJecmVjZXB0aW9uLWFyZWEvPyQiIC8gW1I9MzAyLExdClJld3JpdGVSdWxlICJeY2FyZS1hcmVhcy8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl5jYXJlLWtpdHMvPyQiIC8gW1I9MzAyLExdClJld3JpdGVSdWxlICJebG9jYXRpb25zLz8kIiAvIFtSPTMwMixMXQpSZXdyaXRlUnVsZSAiXm5ld3MvPyQiIC8gW1I9MzAyLExdClJld3JpdGVSdWxlICJec3VwcG9ydC8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl5wcmVzcy8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl5jb250YWN0Lz8kIiAvIFtSPTMwMixMXQpSZXdyaXRlUnVsZSAiXm9ubGluZS12aXNpdC8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl5wZXJzb25hbC1vbmxpbmUtdmlzaXQt16LXkdeo15nXqi8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl5maHgtb25saW5lLXZpc2l0LWxpdmUtc3RyZWFtaW5nLXB1YmxpYy8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl5maHgtb25saW5lLXZpc2l0LWxpdmUtc3RyZWFtaW5nLz8kIiAvIFtSPTMwMixMXQpSZXdyaXRlUnVsZSAiXmZoeC1vbmxpbmUtdmlzaXQtbGl2ZS1zdHJlYW1pbmctY29weS8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl5jaGVja291dC8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl5jYXJ0Lz8kIiAvIFtSPTMwMixMXQpSZXdyaXRlUnVsZSAiXm15LWFjY291bnQvPyQiIC8gW1I9MzAyLExdClJld3JpdGVSdWxlICJeZG9ub3ItZGFzaGJvYXJkLTQvPyQiIC8gW1I9MzAyLExdClJld3JpdGVSdWxlICJeYmxvZy8/JCIgLyBbUj0zMDIsTF0KUmV3cml0ZVJ1bGUgIl4yMDI1LzA5LzI0L3RoZS1zdG9yeS8/JCIgLyBbUj0zMDIsTF0K' | base64 -d > site/.htaccess
+          test -f site/index.html && test -f site/_redirects && test -f site/_headers
+          git rm -q site-*.zip
+          git add -A site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "The site as normal files in site/, no zip files"
+          git push
