@@ -1,0 +1,34 @@
+DirectoryIndex index.html
+AddType font/woff2 .woff2
+AddType font/woff .woff
+AddType image/svg+xml .svg
+<FilesMatch "\.(html|js)$">
+<IfModule mod_headers.c>
+Header set Cache-Control "no-cache"
+</IfModule>
+</FilesMatch>
+RewriteEngine On
+RewriteRule "^booking/?$" / [R=302,L]
+RewriteRule "^book-your-visit/?$" / [R=302,L]
+RewriteRule "^fhx-university-of-haifa/?$" / [R=302,L]
+RewriteRule "^feedback/?$" / [R=302,L]
+RewriteRule "^about/?$" / [R=302,L]
+RewriteRule "^reception-area/?$" / [R=302,L]
+RewriteRule "^care-areas/?$" / [R=302,L]
+RewriteRule "^care-kits/?$" / [R=302,L]
+RewriteRule "^locations/?$" / [R=302,L]
+RewriteRule "^news/?$" / [R=302,L]
+RewriteRule "^support/?$" / [R=302,L]
+RewriteRule "^press/?$" / [R=302,L]
+RewriteRule "^contact/?$" / [R=302,L]
+RewriteRule "^online-visit/?$" / [R=302,L]
+RewriteRule "^personal-online-visit-עברית/?$" / [R=302,L]
+RewriteRule "^fhx-online-visit-live-streaming-public/?$" / [R=302,L]
+RewriteRule "^fhx-online-visit-live-streaming/?$" / [R=302,L]
+RewriteRule "^fhx-online-visit-live-streaming-copy/?$" / [R=302,L]
+RewriteRule "^checkout/?$" / [R=302,L]
+RewriteRule "^cart/?$" / [R=302,L]
+RewriteRule "^my-account/?$" / [R=302,L]
+RewriteRule "^donor-dashboard-4/?$" / [R=302,L]
+RewriteRule "^blog/?$" / [R=302,L]
+RewriteRule "^2025/09/24/the-story/?$" / [R=302,L]
